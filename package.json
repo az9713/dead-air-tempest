@@ -1,0 +1,1 @@
+{"private":true,"name":"dead-air-tempest","scripts":{"build":"node web.cjs"},"dependencies":{"sharp":"0.34.5","esbuild":"0.28.2","three":"0.180.0"}}

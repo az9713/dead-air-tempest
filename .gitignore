@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vercel/
+.env*
+*.log
+__pycache__/
+.venv/
+/*.jpg
+/*.mp4
+/*.wav
+/*.html

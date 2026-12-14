@@ -1,0 +1,67 @@
+{
+  "steel.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg",
+    "bd9daf4c04046ca392a38b8df955ed26",
+    "28814f39c899f2eaf0e09b103dbdfb4a44b08cd255a71c9fb22111b4e423a70c"
+  ],
+  "steelN.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_nor_gl_1k.jpg",
+    "d379e66130ad6ccff217ac9b13de935d",
+    "f587d60e78eb0bd63bd12a0016d3931c9264f627694336620f2c220c25be024c"
+  ],
+  "rock.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_diff_1k.jpg",
+    "e4c34abb1aad5befe12754fad507147a",
+    "802ed1295c2514b05d96b8d827c13ba37728aefdeb01355d741df6131566a7f7"
+  ],
+  "rockN.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_nor_gl_1k.jpg",
+    "cbd30858439ece391480c5e67e09de89",
+    "71fb226d069aa51e4ea3dd53a986528aabe34aa35bc5fb5a3bafbd5eb604a355"
+  ],
+  "worn.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_diff_2k.jpg",
+    "4506564abb3ff16ff7a3dfecf0386ba8",
+    "dc17baa7c113af0a8db59a7166dbebd1d8bc842e69b1f07b89d9e90531ebbd22"
+  ],
+  "aged.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirty_concrete/dirty_concrete_diff_2k.jpg",
+    "935b487b6c68388fdbb705f37682cb24",
+    "774ed7fec21f4fe14d625b3d21d3fd882a766a7f63e16217f32f8513b93f78bc"
+  ],
+  "asphalt.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_asphalt/worn_asphalt_diff_2k.jpg",
+    "7bd15211eea2137bfcc6af510e17cd3d",
+    "8313d3f8d25515d6ef0be59d461cdeb0feb484694eae385711ecf688c0afa4de"
+  ],
+  "agedN.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirty_concrete/dirty_concrete_nor_gl_2k.jpg",
+    "7ae7d791c6750752441ec50e8ec38189",
+    "c41502c1d07f7644428ad6c2141cc131ff04319672bf74b7dc8d5c3fe5f60610"
+  ],
+  "asphaltN.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_asphalt/worn_asphalt_nor_gl_2k.jpg",
+    "e5e67ff8533fba07858b7efaa0bf29f0",
+    "114db3391e7d74c03758b06c8af2901a2c9392cf4cb37e7a8a3254a3235ce63e"
+  ],
+  "storm.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/quarry_cloudy.jpg",
+    "85f4f6ee8fc175df997d7519007401ba",
+    "47bb0c81ced9ed32904b596a86e153491a9514bd27b8636b4c84a1ca43d7cdce"
+  ],
+  "agedR.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirty_concrete/dirty_concrete_rough_2k.jpg",
+    "dd3e9394c3d3b5dff0fb6ceb793241de",
+    "daab680ba06253257879a9ec9775d2d232abe70da56db4997d97ca74e6076d53"
+  ],
+  "asphaltR.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_asphalt/worn_asphalt_rough_2k.jpg",
+    "38ef204748fd27be2a256e61d265f2ca",
+    "71572c4d7f3b4f33bd45f2b25368b853101e58c85c826a7109bab851eb847a6a"
+  ],
+  "wornN.jpg": [
+    "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_04/rusty_metal_04_nor_gl_2k.jpg",
+    "b524a2a880732090097c02371c9d21d7",
+    "b230568d198778afbf3d104d2951e2e2306ddb276bc1ed2f441b9040c58af537"
+  ]
+}
