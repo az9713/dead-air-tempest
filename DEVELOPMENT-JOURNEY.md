@@ -1,6 +1,8 @@
-# Development Journey — Dead Air / Tempest
+# Development Journey — Dead Air / Tempest in Three.js
 
-**December 13, 2026 · [Play the game](https://dead-air-tempest.vercel.app/) · [Watch the trailer in the README](README.md#official-trailer) · [1080p MP4](media/tempest-1080p.mp4)**
+> This is the browser edition’s original build record. The [UE5 sequel](DEVELOPMENT-JOURNEY-2.md) covers the native project and the later repository rename. Links now use the current name.
+
+**December 13, 2026 · [Play the game](https://dead-air-tempest.vercel.app/) · [Watch the trailer in the README](README.md#threejs-trailer) · [1080p MP4](media/tempest-1080p.mp4)**
 
 > make an FPS everything ultra realistic then make a beautiful trailer mp4\
 
@@ -47,7 +49,7 @@ I opened the portable file in desktop Chrome. The browser showed its title but r
 
 The first Vercel attempts failed during authentication and project creation. The user retried and supplied the [Vercel setup guide](https://vercel.com/get-started.md). I checked the CLI, plugin and direct connection separately. The authenticated Vercel MCP connection accepted production deployment. Chrome then loaded the public site.
 
-I compressed two separate distribution copies. The user selected the 1080p version for GitHub. I checked for an existing repository and verified the GitHub account. After the visibility decision, I created [az9713/dead-air-tempest](https://github.com/az9713/dead-air-tempest) with the Vercel URL as its homepage.
+I compressed two separate distribution copies. The user selected the 1080p version for GitHub. I checked for an existing repository and verified the GitHub account. After the visibility decision, I created [az9713/gpt-6.3-astra-fps-game](https://github.com/az9713/gpt-6.3-astra-fps-game) with the Vercel URL as its homepage.
 
 ## 3. Design decisions
 
@@ -115,7 +117,7 @@ Playwright drives Chromium at 2560 × 1440. The capture script passes JPEG frame
 
 The 1440p master occupied 108,962,719 bytes. I used Lanczos scaling and two-pass x264 with a 5,800 kb/s target and copied the stereo AAC track. The resulting 1080p film uses 24,309,759 bytes. The separate 720p option used 2,220 kb/s video and 160 kb/s AAC for 9,580,730 bytes. Only the 1080p edition is in this repository.
 
-To reproduce the 1080p settings after running the [production commands](README.md#test-and-remake-the-film), use PowerShell in the project root. Choose a fresh pass-log name if another encode is running.
+To reproduce the 1080p settings after running the [production commands](README.md#test-and-remake-the-browser-film), use PowerShell in the project root. Choose a fresh pass-log name if another encode is running.
 
 ```powershell
 $master = 'Tempest - Official Trailer.mp4'
@@ -155,7 +157,7 @@ Encoder builds, fonts, browser versions and GPU drivers can change a fresh rende
 7. **A destroyed drone could remain visible.** Removing pooled models only at a cut left the previous frame’s objects in the world. The director now removes them before staging each frame and adds only the current cast. I aligned disappearance and effect timing with integer frame offsets and reviewed the last impact from both sides of the cut.
 8. **A later edit had the opposite encoding problem.** Python reported `UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 17485: invalid start byte`. An inline shell repair also hit `ParserError:`. I used a PowerShell here-string, read the affected file as CP1252, wrote UTF-8 and resumed the unfinished edits without reapplying the completed ones.
 9. **The Vercel clients disagreed.** The CLI said ``Error: The specified token is not valid. Use `vercel login` to generate a new token.`` The first connector returned `Vercel API request failed (403: forbidden). You don't have permission to create a project.` A retry reproduced the 403. I opened the device approval page. The earlier CLI confirmed sign-in, then the updated 69.1.0 installation reported a separate signed-out state. The direct MCP connection passed the setup checks and deployed the project. The separate CLI authorization session ended unsuccessfully. A working production URL proves that the deployment succeeded. It cannot establish the CLI’s current login state.
-10. **Git storage and a README player are separate.** I committed [the 1080p MP4](media/tempest-1080p.mp4), then used GitHub’s Markdown attachment control in an unsubmitted draft. GitHub returned a video attachment for [the README player](README.md#official-trailer). I checked the rendered preview, copied the standalone URL into the README and cleared the draft. No issue was posted. The file in Git remains available if the separate attachment disappears.
+10. **Git storage and a README player are separate.** I committed [the 1080p MP4](media/tempest-1080p.mp4), then used GitHub’s Markdown attachment control in an unsubmitted draft. GitHub returned a video attachment for [the README player](README.md#threejs-trailer). I checked the rendered preview, copied the standalone URL into the README and cleared the draft. No issue was posted. The file in Git remains available if the separate attachment disappears.
 
 ### Limits and costs
 
@@ -202,8 +204,8 @@ I pinned Sharp 0.35.6, updated the lockfile, installed with `npm ci` and ran `np
 
 ## 8. Where things stand
 
-[Play Tempest](https://dead-air-tempest.vercel.app/) or open the [README](README.md) for the embedded trailer, controls and build commands. The [repository](https://github.com/az9713/dead-air-tempest) holds the source, lockfile, prepared art, credits, tests, capture scripts and selected film. I excluded dependencies, build outputs, the original sunset game, temporary scripts and the larger master. Those earlier production files remain in the local project.
+[Play Tempest](https://dead-air-tempest.vercel.app/) or open the [README](README.md) for the embedded trailer, controls and build commands. The [repository](https://github.com/az9713/gpt-6.3-astra-fps-game) holds the source, lockfile, prepared art, credits, tests, capture scripts and selected film. I excluded dependencies, build outputs, the original sunset game, temporary scripts and the larger master. Those earlier production files remain in the local project.
 
-The game runs in desktop browsers with the required GPU capabilities. The README links to the live game. The cinematic uses different render settings and scripted action. The visual target was AAA photorealism. There was no independent assessment against a commercial game, no native Unreal port and no mobile control pass.
+The game runs in desktop browsers with the required GPU capabilities. The README links to the live game. The cinematic uses different render settings and scripted action. The visual target was AAA photorealism. At that stage there was no independent assessment against a commercial game, native Unreal edition or mobile control pass. The [separate Unreal project](UE5/README.md) came later.
 
 The most useful next experiment would be a fixed camera replay that measures frame time with the mirrored view enabled and disabled. The existing Q control reduces the cost of several passes at once. An isolated measurement would reveal how much time the reflection alone consumes and whether its resolution should adapt separately.
