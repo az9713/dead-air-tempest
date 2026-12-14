@@ -136,7 +136,7 @@ Encoder builds, fonts, browser versions and GPU drivers can change a fresh rende
 | Poly Haven API, Requests and Pillow | Retrieved the source imagery and prepared the original materials. The release includes the JPEGs, so these download utilities are unnecessary for a normal build. |
 | Three.js 0.180.0, WebGL 2 and GLSL | Built the scene, drew the reflected and direct views and applied the storm effects. |
 | Canvas 2D, Pointer Lock and Web Audio | Composed the HUD, captured the mouse and generated live sound. |
-| Node.js 22.22.0, npm 9.9.4, esbuild 0.28.2 and Sharp 0.34.5 | Bundled JavaScript, checked hashes and converted assets to WebP. |
+| Node.js 22.22.0, npm 9.9.4, esbuild 0.28.2 and Sharp 0.34.5 (later 0.35.6) | Bundled JavaScript, checked hashes and converted assets to WebP. |
 | Python 3.13.5, NumPy 2.2.6 and SciPy 1.16.0 | Synthesized and mixed the soundtrack. |
 | Playwright 1.57.0, Chromium and Google Chrome | Drove the frame-by-frame capture, simulated play and exercised local and hosted builds. |
 | FFmpeg 7.1.1, ffprobe, libx264 and libvmaf | Encoded H.264 and AAC, inspected streams, decoded the files and sampled compression quality. |
@@ -193,6 +193,12 @@ I pushed the source and MP4 first, then the README and production notes. I compa
 The Markdown preview in Chrome reported a native player with controls, 1920 × 1080 pixels and 32 seconds of video. A separate anonymous request to the bare attachment URL returned HTTP 404. That was a misleading test. GitHub turns the Markdown attachment reference into a time-limited media URL when it renders the page.
 
 I fetched both the public repository homepage and the standalone README page without credentials. Each returned HTTP 200 and contained a video element. I checked the source of each rendered player. Both returned HTTP 200 with `video/mp4` and exactly the SHA-256 above. A byte-range request also returned HTTP 206. Use the rendered player for streaming and the committed MP4 for downloading. Never hard-code the temporary media URL.
+
+### Rechecking the build after publication
+
+GitHub reported three high-severity alerts against Sharp 0.34.5 in the lockfile. The advisories concerned [libvips](https://github.com/advisories/GHSA-f88m-g3jw-g9cj), [libheif](https://github.com/advisories/GHSA-rgj7-g3m4-5g8c) and [librsvg](https://github.com/advisories/GHSA-wq5f-xc86-pv6w). Sharp runs during the static build. The browser receives the finished WebPs.
+
+I pinned Sharp 0.35.6, updated the lockfile, installed with `npm ci` and ran `npm audit`. It reported zero vulnerabilities. I rebuilt the site and compared the SHA-256 hashes of all 13 referenced WebPs and the JavaScript bundle against the earlier clean clone. All 14 matched. The local Chrome check and all ten gameplay assertions passed again. The dependency update applies to future builds from this repository. I left the existing Vercel deployment in place.
 
 ## 8. Where things stand
 

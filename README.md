@@ -34,7 +34,7 @@ Watch the orange markers for drones outside your view. Health starts recovering 
 | --- | --- |
 | Game | JavaScript, [Three.js r180](https://threejs.org/), WebGL 2, Pointer Lock, Canvas 2D and Web Audio |
 | Rendering | Custom GLSL, physically based materials, planar reflections, half-float render targets, depth effects, bloom and filmic tone mapping |
-| Build | Node.js 22, npm, esbuild 0.28.2 and Sharp 0.34.5 |
+| Build | Node.js 22, npm, esbuild 0.28.2 and Sharp 0.35.6 |
 | Cinematics | [Scripted shots](film.js), Python, Playwright, NumPy, SciPy, FFmpeg and ffprobe |
 | Hosting | Static HTML, JavaScript and WebP on Vercel |
 
