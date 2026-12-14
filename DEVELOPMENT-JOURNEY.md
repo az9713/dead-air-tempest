@@ -155,7 +155,7 @@ Encoder builds, fonts, browser versions and GPU drivers can change a fresh rende
 7. **A destroyed drone could remain visible.** Removing pooled models only at a cut left the previous frame’s objects in the world. The director now removes them before staging each frame and adds only the current cast. I aligned disappearance and effect timing with integer frame offsets and reviewed the last impact from both sides of the cut.
 8. **A later edit had the opposite encoding problem.** Python reported `UnicodeDecodeError: 'utf-8' codec can't decode byte 0x95 in position 17485: invalid start byte`. An inline shell repair also hit `ParserError:`. I used a PowerShell here-string, read the affected file as CP1252, wrote UTF-8 and resumed the unfinished edits without reapplying the completed ones.
 9. **The Vercel clients disagreed.** The CLI said ``Error: The specified token is not valid. Use `vercel login` to generate a new token.`` The first connector returned `Vercel API request failed (403: forbidden). You don't have permission to create a project.` A retry reproduced the 403. I opened the device approval page. The earlier CLI confirmed sign-in, then the updated 69.1.0 installation reported a separate signed-out state. The direct MCP connection passed the setup checks and deployed the project. The separate CLI authorization session ended unsuccessfully. A working production URL proves that the deployment succeeded. It cannot establish the CLI’s current login state.
-10. **Git storage and a README player are separate.** I committed [the 1080p MP4](media/tempest-1080p.mp4), then used GitHub’s Markdown attachment control in an unsubmitted draft. GitHub returned [a video attachment](https://github.com/user-attachments/assets/97404478-adfa-4d02-9651-a1d800746302). I checked the rendered preview, copied the standalone URL into the README and cleared the draft. No issue was posted. The file in Git remains available if the separate attachment disappears.
+10. **Git storage and a README player are separate.** I committed [the 1080p MP4](media/tempest-1080p.mp4), then used GitHub’s Markdown attachment control in an unsubmitted draft. GitHub returned a video attachment for [the README player](README.md#official-trailer). I checked the rendered preview, copied the standalone URL into the README and cleared the draft. No issue was posted. The file in Git remains available if the separate attachment disappears.
 
 ### Limits and costs
 
@@ -185,6 +185,14 @@ I compared 64 sampled frames per encode with the master scaled to the same size.
 | Published 1080p MP4 | `941254c823887d8b1bf1f5a2c662481fb1092822c0dc0196710e94920716685c` |
 | Portable HTML | `bbdcdec18a272a00bbf5340c5b49c16ccbdb97b56ba4dcf38006d342d95d54fa` |
 | Stereo WAV | `64f1eb00592096c0dde1027baf7a11edc1fc51d0f61d6e46d0fe5ab85c05ea21` |
+
+### Checking the public release
+
+I pushed the source and MP4 first, then the README and production notes. I compared the remote main branch with the local commit and checked the uploaded MP4’s Git blob ID, `5bf21b4136119c6c92016c72e8dd3e88047cc9df`. The direct download returned the expected 24,309,759 bytes and SHA-256 digest.
+
+The Markdown preview in Chrome reported a native player with controls, 1920 × 1080 pixels and 32 seconds of video. A separate anonymous request to the bare attachment URL returned HTTP 404. That was a misleading test. GitHub turns the Markdown attachment reference into a time-limited media URL when it renders the page.
+
+I fetched both the public repository homepage and the standalone README page without credentials. Each returned HTTP 200 and contained a video element. I checked the source of each rendered player. Both returned HTTP 200 with `video/mp4` and exactly the SHA-256 above. A byte-range request also returned HTTP 206. Use the rendered player for streaming and the committed MP4 for downloading. Never hard-code the temporary media URL.
 
 ## 8. Where things stand
 
