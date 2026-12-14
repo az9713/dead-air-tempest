@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dead Air / Two engines</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080c0f;color:#f2f2ed;font-family:system-ui,sans-serif}
+main{width:min(96vw,2000px);margin:auto;padding:4vh 1vw}
+header,nav,.bar,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+h1{margin:0;font:clamp(38px,4.5vw,88px)/1 Impact,sans-serif;letter-spacing:.03em}
+small,time,figcaption,nav,.sub{font:600 12px/1.7 Consolas,monospace;letter-spacing:.13em;color:#ffb96b}
+.sub{margin:10px 0 20px}
+button,a{padding:12px 17px;font:600 14px system-ui;color:inherit;background:#152027;border:1px solid #2d414c;cursor:pointer;text-decoration:none}
+button:hover,a:hover{border-color:#ffc684}
+button.on,#play{background:#ffb96b;color:#141514;border-color:#ffb96b}
+#screen{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px auto 24px}
+figure{margin:0;min-width:0}
+figcaption{display:flex;justify-content:space-between;padding-bottom:9px}
+video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+#screen.single{display:block;width:min(100%,118vh)}
+#screen.left figure:last-child,#screen.right figure:first-child{display:none}
+input[type=range]{accent-color:#ffb96b;flex:1;min-width:100px}
+nav{margin-top:20px}nav button{font-size:12px}
+p{color:#a4b0b8;font-size:14px;line-height:1.6}
+#play{width:100px}time{letter-spacing:.03em}
+@media(max-width:750px){#screen{grid-template-columns:1fr}main{padding:18px 10px}button,a{padding:10px}nav{gap:6px}.bar{gap:7px}}
+</style>
+<main>
+<header><div><h1>DEAD AIR</h1><div class="sub">TEMPEST &nbsp; / &nbsp; RELAY 07 &nbsp; / &nbsp; TWO ENGINES</div></div>
+<div class="row"><button data-view="" class="on">Side by side</button><button data-view="left">Three.js</button><button data-view="right">Unreal Engine 5</button></div></header>
+<div id="screen">
+<figure><figcaption>01 &nbsp; THREE.JS <small>WEBGL 2</small></figcaption><video id="web" src="tempest-1080p.mp4" muted playsinline preload="auto"></video></figure>
+<figure><figcaption>02 &nbsp; UNREAL ENGINE 5 <small>5.8.4</small></figcaption><video id="ue" src="tempest-ue5-1080p.mp4" playsinline preload="auto"></video></figure>
+</div>
+<div class="bar"><button id="play">Play</button><input id="seek" aria-label="Film time" type="range" min="0" max="31.9583" step="0.04166667" value="0"><time>00.00 / 32 s</time><button id="mute">Mute</button></div>
+<nav aria-label="Shots">SHOTS</nav>
+<p id="note">Both films follow the same clock. Camera paths differ. Audio follows the Unreal cut. Press Space to play or pause and use the arrow keys to step one frame.</p>
+</main>
+<script>
+const q=s=>document.querySelector(s),ue=q('#ue'),web=q('#web'),play=q('#play'),seek=q('#seek')
+const seekTo=t=>{ue.currentTime=web.currentTime=Math.max(0,Math.min(31.9583,t));draw()}
+const pause=()=>{ue.pause();web.pause();play.textContent='Play'}
+async function toggle(){
+ if(!ue.paused){pause();return}
+ if(ue.ended||ue.currentTime>31.95)seekTo(0)
+ web.currentTime=ue.currentTime
+ try{await Promise.all([ue.play(),web.play()]);play.textContent='Pause'}catch(e){pause();q('#note').textContent='Keep both MP4 files beside compare.html and open it in Chrome.'}
+}
+function draw(){
+ if(!ue.paused&&Math.abs(ue.currentTime-web.currentTime)>.09&&!web.seeking)web.currentTime=ue.currentTime
+ seek.value=ue.currentTime
+ q('time').textContent=ue.currentTime.toFixed(2).padStart(5,'0')+' / 32 s'
+}
+ue.onended=pause;play.onclick=toggle
+seek.oninput=()=>seekTo(Number(seek.value))
+q('#mute').onclick=()=>{ue.muted=!ue.muted;q('#mute').textContent=ue.muted?'Unmute':'Mute'}
+for(const [name,at] of [['Yard',2.3],['Dish',6.4],['Drone',10.42],['Run',12.42],['Aim',16.1],['Flyby',19.04],['Impact',25.96],['Title',29]]){
+ let b=document.createElement('button');b.textContent=name;b.onclick=()=>seekTo(at);q('nav').append(b)
+}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{
+ document.querySelector('.on').classList.remove('on');b.classList.add('on');q('#screen').className=b.dataset.view?'single '+b.dataset.view:''
+}
+document.onkeydown=e=>{
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(['ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();pause();seekTo(ue.currentTime+(e.code==='ArrowLeft'?-1:1)/24)}
+}
+let initialized=false
+function init(){if(!initialized&&ue.readyState&&web.readyState){initialized=true;seekTo(10.42)}}
+ue.onloadedmetadata=web.onloadedmetadata=init;init()
+setInterval(draw,45)
+</script>
+</html>
